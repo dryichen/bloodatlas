@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Blood Disease Cell Atlas: a gene-centered database of blood, bone marrow and lymphoid tissue in health and disease, human and mouse. One gene page joins single cells of healthy and diseased donors with bulk cohorts, survival, protein, chromatin, genetics and mouse models.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blood Disease Cell Atlas">
+<meta property="og:description" content="One gene, every layer of the blood system: single cells of healthy and diseased blood, bone marrow and lymphoid tissue on one tested reference, joined to bulk cohorts, survival, protein, chromatin, genetics and the mouse.">
+<meta property="og:image" content="https://app.dryichen.com/bloodatlas/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The healthy reference of the atlas: 154,327 cells of blood, marrow and lymphoid tissue as a cloud of points, colored by lineage">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<meta name="theme-color" content="#120a26">
+<noscript><style>#main .loading { display: none; }</style></noscript>
+<title>Blood Disease Cell Atlas</title>
+<meta name="claude:search" content="Blood Disease Cell Atlas is a data portal for blood, bone marrow and lymphoid tissue in health and disease, human and mouse. Search a gene for its level in 52 healthy blood cell types, in single-cell studies of 60 conditions and in bulk cohorts of 44 more, with survival, proteome, surface protein and drugs, chromatin and methylation, CRISPR dependency, knock-down screens, mutations, eQTL and GWAS links, age and sex, mouse models and knock-outs. Tools compare two groups, screen for cell-therapy targets and match a pasted profile.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15.5' fill='%23f3b6c8'/%3E%3Cpath d='M9.2 13.4c0-3 2.3-5 4.8-5 2 0 3.1 1.2 4.6 1.2 1.4 0 2.2-.7 3.5-.2 2.2.8 2.7 3.6 1.3 5.6-1 1.4-2.6 1.6-3.2 2.8-.6 1.3.6 2.3.2 4-.5 2-2.6 3-4.6 2.3-1.8-.6-2.4-2.2-2.3-3.7.1-1.4-.3-1.9-1.5-2.5-1.7-.8-2.8-2.4-2.8-4.5Z' fill='%234a2c8f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/source-serif-4-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<button type="button" class="skip" id="skip">Skip to content</button>
+<header class="site">
+  <div class="mast">
+    <a class="brand" href="#overview" aria-label="Blood Disease Cell Atlas, home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f3b6c8"/><path d="M9.2 13.4c0-3 2.3-5 4.8-5 2 0 3.1 1.2 4.6 1.2 1.4 0 2.2-.7 3.5-.2 2.2.8 2.7 3.6 1.3 5.6-1 1.4-2.6 1.6-3.2 2.8-.6 1.3.6 2.3.2 4-.5 2-2.6 3-4.6 2.3-1.8-.6-2.4-2.2-2.3-3.7.1-1.4-.3-1.9-1.5-2.5-1.7-.8-2.8-2.4-2.8-4.5Z" fill="#4a2c8f"/></svg>
+      <b>Blood Disease Cell Atlas</b>
+    </a>
+    <nav id="nav" class="primary" aria-label="Sections">
+      <a class="navhome" href="#overview">Home</a>
+      <div class="menu" data-menu="genes">
+        <button type="button" aria-haspopup="true">Genes</button>
+        <div class="submenu"><a href="#gene"><b>Human gene</b><small>One gene in every layer: cell classes, disease, survival, protein, genetics</small></a><a href="#protein"><b>Surface protein</b><small>Antibody-derived tags measured on the same cells as the RNA</small></a><a href="#lists"><b>Gene rankings</b><small>Markers, disease changes, survival and dependency, ranked</small></a></div>
+      </div>
+      <div class="menu" data-menu="cells">
+        <button type="button" aria-haspopup="true">Cell types</button>
+        <div class="submenu"><a href="#cells"><b>Cell classes</b><small>Every class with its markers, surface proteins and share of each study</small></a><a href="#explore"><b>Cell explorer</b><small>The reference on the whole screen: turn it, enter it, light one gene or two</small></a></div>
+      </div>
+      <div class="menu" data-menu="diseases">
+        <button type="button" aria-haspopup="true">Diseases</button>
+        <div class="submenu"><a href="#disease"><b>Disease atlas, single cell</b><small>Composition and gene changes, condition by condition</small></a></div>
+      </div>
+      <div class="menu" data-menu="mouse">
+        <button type="button" aria-haspopup="true">Mouse</button>
+        <div class="submenu"><a href="#mouse"><b>Mouse gene</b><small>Sorted populations, single cells and knock-out phenotypes</small></a><a href="#models"><b>Mouse disease models</b><small>Mutant, aged and challenged mice against their own controls</small></a></div>
+      </div>
+      <div class="menu" data-menu="tools">
+        <button type="button" aria-haspopup="true">Tools</button>
+        <div class="submenu"><a href="#tools"><b>All tools</b><small>What each tool answers, and how far to trust it</small></a><a href="#signature"><b>Score a gene list</b><small>Where a signature is expressed and what it tracks</small></a><a href="#targets"><b>Target finder</b><small>Malignant cells against the healthy cells to be spared</small></a><a href="#compare"><b>Compare two groups</b><small>Any two groups of the atlas, side by side</small></a><a href="#match"><b>Match your own profile</b><small>Which healthy class a pasted profile resembles</small></a></div>
+      </div>
+      <div class="menu" data-menu="data">
+        <button type="button" aria-haspopup="true">Data</button>
+        <div class="submenu"><a href="#studies"><b>Sources and downloads</b><small>Every data set, its terms of use and the numbered release</small></a><a href="#healthy"><b>Healthy donors</b><small>The normal data sets, by tissue, with paper and deposit</small></a><a href="#benchmark"><b>Benchmark</b><small>How the labels were tested, the failures included</small></a></div>
+      </div>
+      <a href="#help">Help</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="mast-tools">
+      <div class="site-search" id="site-search"></div>
+      <a class="rel" id="rel" href="#studies" title="Data sources, release and downloads">Release</a>
+    </div>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<div id="band" class="band" role="region" aria-label="Page heading" hidden></div>
+<main id="main" tabindex="-1"><div class="loading"><span class="spin" aria-hidden="true"></span><p>Loading the atlas…</p></div></main>
+<noscript><div class="noscript"><h1>Blood Disease Cell Atlas</h1><p>A gene-centered database of blood, bone marrow and lymphoid tissue in health and disease, human and mouse: single cells of healthy and diseased donors on one tested reference, joined to bulk cohorts, survival, protein, chromatin, genetics and mouse models.</p><p>The pages are drawn in your browser from plain data files, so the atlas needs JavaScript. Turn it on for this site and reload the page.</p></div></noscript>
+<footer class="site">
+  <div class="fin">
+    <div class="fcol fbrand">
+      <b><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f3b6c8"/><path d="M9.2 13.4c0-3 2.3-5 4.8-5 2 0 3.1 1.2 4.6 1.2 1.4 0 2.2-.7 3.5-.2 2.2.8 2.7 3.6 1.3 5.6-1 1.4-2.6 1.6-3.2 2.8-.6 1.3.6 2.3.2 4-.5 2-2.6 3-4.6 2.3-1.8-.6-2.4-2.2-2.3-3.7.1-1.4-.3-1.9-1.5-2.5-1.7-.8-2.8-2.4-2.8-4.5Z" fill="#4a2c8f"/></svg>Blood Disease Cell Atlas</b>
+      <p>A gene-centered reference for blood, bone marrow and lymphoid tissue in health and disease, human and mouse, built from public data and tested before it is shown.</p>
+      <p class="fnote">For research use, not for clinical decisions.</p>
+      <p class="fby" id="foot-by" hidden></p>
+    </div>
+    <div class="fcol">
+      <h2>Browse</h2>
+      <a href="#gene">Human genes</a><a href="#cells">Cell types</a><a href="#disease">Diseases</a><a href="#mouse">Mouse genes</a><a href="#models">Mouse disease models</a>
+    </div>
+    <div class="fcol">
+      <h2>Tools</h2>
+      <a href="#signature">Score a gene list</a><a href="#targets">Target finder</a><a href="#compare">Compare two groups</a><a href="#match">Match your own profile</a>
+    </div>
+    <div class="fcol">
+      <h2>Data</h2>
+      <a href="#studies">Sources and terms of use</a><a href="#studies">Downloads</a><a href="#benchmark">Benchmark</a><a href="#about">Method and limits</a>
+    </div>
+    <div class="fcol">
+      <h2>Release</h2>
+      <p id="foot-rel">–</p>
+      <a href="#help">Help</a><a href="#about--Citation-and-contact">How to cite</a><a href="#about--Citation-and-contact">Contact</a>
+    </div>
+  </div>
+  <div class="fbase">Built from public deposits (CELLxGENE, GEO, ArrayExpress, GDC, DepMap, cBioPortal, Human Protein Atlas, Human Phenotype Ontology, GWAS Catalog, Open Targets, ChEMBL, eQTL Catalogue, UniProt, Cell Surface Protein Atlas, Haemopedia, ImmGen, Mouse Genome Informatics; every source with its terms of use on the Data page). All values are summaries over donors or samples; no individual-level record is served here.</div>
+</footer>
+<div id="tip" role="status"></div>
+<script src="cloud.js"></script>
+<script src="stage.js"></script>
+<script src="explore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Blood Disease Cell Atlas
+
+> A gene-centered reference for blood, bone marrow and lymphoid tissue in health and disease, human and mouse.
+> Every number is computed from public single-cell and bulk data and tested before it is shown. Built 2026-12-24.
+
+This file is for assistants and scripts. The pages need a browser; the files below do not.
+
+## One file per gene
+
+- `api/gene/{GENE}.json`: 26,899 human genes. `GENE` is the HGNC symbol (case matters, for example `api/gene/CD19.json`) or the Ensembl gene id.
+- `api/genes.tsv`: every gene file with its symbol and Ensembl id.
+- `api/index.json`: what each section of a gene file holds, the rules, and all 81 contexts in which a finding can be replicated.
+
+A gene file holds: the healthy cell classes that express the gene most; findings that hold in two cohorts or more
+(`replicated`, 8,788 in all); the strongest comparisons of patients with controls in single cells and in bulk
+cohorts; the clone against the same person's normal cells; and survival by cohort. Each entry names its study or
+cohort, the number of people, the effect and the false discovery rate.
+
+## How to read it
+
+- A finding in `replicated` means: two cohorts or more (three studies for the clone comparison) show the difference in the same direction and none shows the opposite. It is a replicated difference, not a cause.
+- Only kinds of comparison whose agreement is at least five times what shuffled cohorts give are listed there (single cells, clone against the same person's normal cells, bulk cohorts). Not listed, because their agreement stayed under that mark: overall survival with higher expression (1,480 against 574). `api/index.json` gives the counts.
+- Single cells are listed only for the conditions and cell classes whose agreement is at least five times what their own shuffled cohorts give; `api/index.json` names them, and those not kept with their counts. This rule reached its mark through COVID-19 alone and 1 cohort added after it was written; in the 5 other conditions with a new cohort no cell class was kept. The rule was then applied to every condition, as written beforehand. The 1,979 single-cell findings of release v1.5 were then tested once in cohorts not read before, under a plan logged before those cohorts were looked for (results/evidence/confirm1.md): of 40 contexts, 10 could be judged, 9 are confirmed (Sepsis: Classical monocyte, Non-classical monocyte, CD4 naive T, CD8 naive T, Naive B, Treg, CD4 memory T, NK CD56dim; Smoldering myeloma: Plasma cell), 1 is not confirmed (Sepsis: Platelet), and 30 are not tested yet. Outside COVID-19, 769 of 950 tested findings hold in a new cohort, against 202 by chance; this supports the findings in Sepsis and Smoldering myeloma and in no other condition.
+- An empty `replicated` list means that no difference of twofold or more passes the rule in two cohorts. Smaller changes are not counted and most conditions rest on one cohort, so this is not evidence of no change.
+- Effects are log2 changes unless a column says z; a bulk series names the scale of its change beside it, and the healthy reference is a mean of log1p(CP10K). Counts of people are per comparison.
+- A false discovery rate given as 1e-45 means 1e-45 or less; none is given as zero.
+- When you report a number from here, name the atlas, the build date above, and the study or cohort given beside the number.
+
+## What the atlas is not
+
+- Not for clinical decisions. Summaries over donors and cohorts; no record of a single person is served.
+- Cells of patients carry the labels of the healthy reference; a malignant cell is flagged only where the submitters flagged it.
+
+## Pages for people
+
+- `#gene-{GENE}`: every layer for one gene. `#evidence`: what holds in more than one cohort. `#benchmark`: every test the atlas ran, the failed ones included.
+- Bulk downloads and the tool that labels your own cells: the Data menu.
